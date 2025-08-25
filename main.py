@@ -1,16 +1,20 @@
-from class_lz import Octagon    # Импортируем файл с классом
+from Octagon import Octagon
 
-# Объект
-side1 = float(input('Write octagons side length:'))
-octagon = Octagon(side1,135,1+(2**(1/2)),(4+2*2**(1/2))**(1/2),2 + 2**(1/2))
+# Создание объекта
+octagon = Octagon(5)
 
-# Вывод вычислений
-print("Inscribed circle radius and square:", octagon.inscribed_radius_square())
+# Вывод параметров
+print("1. Описанная окружность:")
+print(f"   Радиус: {octagon.circumscribed_circle_radius():.2f}")
+print(f"   Площадь: {octagon.circumscribed_circle_area():.2f}\n")
 
-print("Circumscribed circle radius and square:", octagon.circumscribed_radius_square())
+print("2. Вписанная окружность:")
+print(f"   Радиус: {octagon.inscribed_circle_radius():.2f}")
+print(f"   Площадь: {octagon.inscribed_circle_area():.2f}\n")
 
-print("Octagon square:", octagon.square_perimeter())
+print("3. Параметры восьмиугольника:")
+print(f"   Площадь: {octagon.octagon_area():.2f}")
+print(f"   Периметр: {octagon.octagon_perimeter()}\n")
 
-
-# График
+# Отрисовка
 octagon.draw()
